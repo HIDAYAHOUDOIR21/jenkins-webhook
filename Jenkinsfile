@@ -13,4 +13,17 @@ pipeline {
             }
         }
     }
+
+    post {
+        success {
+            slackSend channel: '#jenkins-notifs',
+                      color: 'good',
+                      message: "Build #${env.BUILD_NUMBER} réussi sur ${env.BRANCH_NAME} ✅"
+        }
+        failure {
+            slackSend channel: '#jenkins-notifs',
+                      color: 'danger',
+                      message: "Build #${env.BUILD_NUMBER} échoué sur ${env.BRANCH_NAME} ❌"
+        }
+    }
 }
